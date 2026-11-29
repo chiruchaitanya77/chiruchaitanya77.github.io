@@ -25,8 +25,7 @@
     "react-dom": "^18.2.0",
     "react-hot-toast": "^2.6.1",
     "react-icons": "^5.0.1",
-    "react-router-dom": "^6.22.1",
-    "react-scripts": "^5.0.1",
+    "react-router-dom": "^7.18.7",
     "react-scroll": "^1.9.0",
     "react-tilt": "^1.0.2",
     "react-vertical-timeline-component": "^3.6.0",
@@ -37,18 +36,11 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "vite",
+    "build": "vite build",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build --src \"{**/*,.well-known/security.txt}\" --nojekyll",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+    "test": "vitest run --passWithNoTests"
   },
   "browserslist": {
     "production": [
@@ -63,9 +55,12 @@
     ]
   },
   "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.4.20",
     "gh-pages": "^6.3.0",
     "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.15"
+    "tailwindcss": "^3.4.15",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }

@@ -256,7 +256,7 @@ const Hero = () => {
             <HeroRightContainer>
               <motion.div {...headContentAnimation}>
                 <Tilt>
-                  <Img src={`${process.env.PUBLIC_URL}/branding/portrait.jpeg`} alt="Chiru Chaitanya" />
+                  <Img src={`${import.meta.env.BASE_URL}branding/portrait.jpeg`} alt="Chiru Chaitanya" />
                 </Tilt>
               </motion.div>
             </HeroRightContainer>

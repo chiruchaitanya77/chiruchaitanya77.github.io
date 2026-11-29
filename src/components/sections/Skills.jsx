@@ -140,7 +140,7 @@ const Skills = () => {
                 <SkillList>
                   {skill.skills.map((item) => (
                     <SkillItem key={item.name}>
-                      <SkillImage src={`${process.env.PUBLIC_URL}/${item.image}`} alt="" />
+                      <SkillImage src={`${import.meta.env.BASE_URL}${item.image}`} alt="" />
                       {item.name}
                     </SkillItem>
                   ))}
