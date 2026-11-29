@@ -6,7 +6,8 @@ const SocialIcon = styled.span.attrs({ "aria-hidden": true })`
   width: 24px;
   height: 24px;
   background-color: currentColor;
-  mask: url(${({ $platform }) => socialIcons[$platform]}) center / contain no-repeat;
+  -webkit-mask: url("${({ $platform }) => socialIcons[$platform]}") center / contain no-repeat;
+  mask: url("${({ $platform }) => socialIcons[$platform]}") center / contain no-repeat;
 `;
 
 export default SocialIcon;
