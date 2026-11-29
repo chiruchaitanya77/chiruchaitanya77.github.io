@@ -63,13 +63,46 @@ const SocialMediaIcons = styled.div`
   margin-top: 1rem;
 `;
 const SocialMediaIcon = styled.a`
+  position: relative;
   display: inline-block;
   margin: 0;
   font-size: 1.5rem;
   color: ${({ theme }) => theme.text_primary};
   transition: color 0.2s ease-in-out;
+
+  &:hover .social-tooltip,
+  &:focus-visible .social-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
   &:hover {
     color: ${({ theme }) => theme.primary};
+  }
+`;
+const SocialTooltip = styled.span`
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: ${({ theme }) => theme.card};
+  color: ${({ theme }) => theme.text_primary};
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 `;
 const Copyright = styled.p`
@@ -103,10 +136,13 @@ const Footer = () => {
               rel="noopener noreferrer"
             >
               <SocialIcon $platform={platform} />
+              <SocialTooltip className="social-tooltip" role="tooltip">
+                {platform}
+              </SocialTooltip>
             </SocialMediaIcon>
           ))}
         </SocialMediaIcons>
-        <Copyright>&copy; 2025 Chiru Chaitanya. All rights reserved.</Copyright>
+        <Copyright>&copy; {new Date().getFullYear()} Chiru Chaitanya. All rights reserved.</Copyright>
       </FooterWrapper>
     </FooterContainer>
   );

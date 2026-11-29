@@ -46,7 +46,7 @@ export const Bio = {
     "I am a motivated and versatile individual, always eager to take on new challenges. With a passion for learning I am dedicated to delivering high-quality results. With a positive attitude and a growth mindset, I am ready to make a meaningful contribution and achieve great things.",
   github: "https://github.com/chiruchaitanya77",
   resume:
-    "https://drive.google.com/file/d/1e59rmlbdSwbTa3H85J6WrVeZ8LSYSrCO/view",
+    "https://drive.google.com/file/d/1kpddVOW-jao2z-8EbnDHqa-qkNHwPXOq/view",
   linkedin: "https://www.linkedin.com/in/chiru-chaitanya/",
   x: "https://x.com/chiru_rkst_7?s=11",
   insta: "https://www.instagram.com/chiru_rkst_7/",
