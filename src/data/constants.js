@@ -14,6 +14,12 @@ import xLogo from "../assets/social/x-logo.png";
 import linkedinLogo from "../assets/social/linkedin-logo.svg";
 import instaLogo from "../assets/social/instagram-logo.svg";
 import githubLogo from "../assets/social/github-logo.svg";
+import threadsLogo from "../assets/social/threads-logo.svg";
+import gravatarLogo from "../assets/social/gravatar-logo.svg";
+import stackOverflowLogo from "../assets/social/stackoverflow-logo.svg";
+import pinterestLogo from "../assets/social/pinterest-logo.svg";
+import telegramLogo from "../assets/social/telegram-logo.svg";
+import calendlyLogo from "../assets/social/calendly-logo.svg";
 import greenkoImage from "../assets/experience/greenko.jpeg";
 import accufyImage from "../assets/experience/accufy.png";
 import scetImage from "../assets/education/scet.png";
@@ -45,6 +51,12 @@ export const Bio = {
   x: "https://x.com/chiru_rkst_7?s=11",
   insta: "https://www.instagram.com/chiru_rkst_7/",
   facebook: "https://www.facebook.com/chiru.chaitanya.96/",
+  threads: "https://www.threads.com/@chiru_rkst_7",
+  gravatar: "https://gravatar.com/warmc0b39f22b2e",
+  stackOverflow: "https://stackoverflow.com/users/25481819/chiru-chaitanya",
+  pinterest: "https://pinterest.com/chiruchaitanya7",
+  telegram: "tg://user?id=8873034314",
+  calendly: "https://calendly.com/chiruchaitanya77",
 };
 
 export const socialIcons = {
@@ -53,6 +65,12 @@ export const socialIcons = {
   LinkedIn: linkedinLogo,
   Instagram: instaLogo,
   GitHub: githubLogo,
+  Threads: threadsLogo,
+  Gravatar: gravatarLogo,
+  "Stack Overflow": stackOverflowLogo,
+  Pinterest: pinterestLogo,
+  Telegram: telegramLogo,
+  Calendly: calendlyLogo,
 };
 
 export const socialLinks = [
@@ -61,6 +79,12 @@ export const socialLinks = [
   { platform: "LinkedIn", href: Bio.linkedin },
   { platform: "Instagram", href: Bio.insta },
   { platform: "GitHub", href: Bio.github },
+  { platform: "Threads", href: Bio.threads },
+  { platform: "Gravatar", href: Bio.gravatar },
+  { platform: "Stack Overflow", href: Bio.stackOverflow },
+  { platform: "Pinterest", href: Bio.pinterest },
+  { platform: "Telegram", href: Bio.telegram },
+  { platform: "Calendly", href: Bio.calendly },
 ];
 
 export const skills = [

@@ -56,11 +56,15 @@ const NavLink = styled.a`
 `;
 const SocialMediaIcons = styled.div`
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 560px;
   margin-top: 1rem;
 `;
 const SocialMediaIcon = styled.a`
   display: inline-block;
-  margin: 0 1rem;
+  margin: 0;
   font-size: 1.5rem;
   color: ${({ theme }) => theme.text_primary};
   transition: color 0.2s ease-in-out;
