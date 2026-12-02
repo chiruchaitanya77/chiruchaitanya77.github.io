@@ -530,10 +530,15 @@ const TypingCaret = styled.span`
   }
 `;
 
-const AssistantText = ({ text, onProgress }) => {
-  const [visibleLength, setVisibleLength] = useState(0);
+const AssistantText = ({ text, onProgress, animate = true }) => {
+  const [visibleLength, setVisibleLength] = useState(() => (animate ? 0 : text.length));
 
   useEffect(() => {
+    if (!animate) {
+      setVisibleLength(text.length);
+      return undefined;
+    }
+
     setVisibleLength(0);
     const step = Math.max(1, Math.ceil(text.length / 55));
     const intervalId = window.setInterval(() => {
@@ -547,7 +552,7 @@ const AssistantText = ({ text, onProgress }) => {
     }, 18);
 
     return () => window.clearInterval(intervalId);
-  }, [text]);
+  }, [animate, text]);
 
   useEffect(() => {
     onProgress?.();
@@ -589,7 +594,10 @@ const PortfolioAssistant = ({ isDarkTheme }) => {
 
   const info = sectionInfo[currentSection];
   const avatarState = isTyping ? "working" : info.avatarState;
-  const modeLabel = "Gemini AI · offline fallback ready";
+  const modeLabel = "AI assistant · offline fallback ready";
+  const latestAssistantMessageId = [...messages]
+    .reverse()
+    .find((message) => message.role === "assistant")?.id;
 
   const sectionIds = useMemo(() => Object.keys(sectionInfo), []);
 
@@ -746,7 +754,11 @@ const PortfolioAssistant = ({ isDarkTheme }) => {
                   transition={{ duration: 0.22, ease: "easeOut" }}
                 >
                   {message.role === "assistant" ? (
-                    <AssistantText text={message.text} onProgress={keepMessagesAtBottom} />
+                    <AssistantText
+                      text={message.text}
+                      animate={message.id === latestAssistantMessageId}
+                      onProgress={keepMessagesAtBottom}
+                    />
                   ) : message.text}
                 </Message>
               ))}
