@@ -499,6 +499,12 @@ const Launcher = styled(motion.button)`
   }
 `;
 
+const LauncherIcon = styled(motion.span)`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+`;
+
 const StatusDot = styled.span`
   position: absolute;
   right: 4px;
@@ -801,25 +807,48 @@ const PortfolioAssistant = ({ isDarkTheme }) => {
         type="button"
         aria-label={isOpen ? "Close portfolio assistant" : "Open portfolio assistant"}
         title={isOpen ? "Close portfolio assistant" : "Ask Chiru’s portfolio assistant"}
-        animate={avatarMotion[avatarState]}
+        animate={isOpen ? { y: 0, rotate: 0 } : avatarMotion[avatarState]}
         transition={{
-          duration: avatarState === "sleeping" ? 4 : 2.2,
+          duration: isOpen ? 0.2 : avatarState === "sleeping" ? 4 : 2.2,
           repeat: Infinity,
           ease: "easeInOut",
         }}
         whileTap={{ scale: 0.92 }}
         onClick={() => { setIsOpen((previous) => !previous); setShowNudge(false); }}
       >
-        <BotAvatar
-          type="clover"
-          size={64}
-          state={avatarState}
-          shading="fabric"
-          theme={isDarkTheme ? "dark" : "light"}
-          interactive
-          aria-hidden="true"
-        />
-        <StatusDot />
+        <AnimatePresence initial={false} mode="wait">
+          {isOpen ? (
+            <LauncherIcon
+              key="close-icon"
+              initial={{ opacity: 0, scale: 0.5, rotate: -90 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0, scale: 0.5, rotate: 90 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              aria-hidden="true"
+            >
+              <CloseRounded fontSize="large" />
+            </LauncherIcon>
+          ) : (
+            <LauncherIcon
+              key="bot-icon"
+              initial={{ opacity: 0, scale: 0.5, rotate: 90 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0, scale: 0.5, rotate: -90 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+            >
+              <BotAvatar
+                type="clover"
+                size={64}
+                state={avatarState}
+                shading="fabric"
+                theme={isDarkTheme ? "dark" : "light"}
+                interactive
+                aria-hidden="true"
+              />
+            </LauncherIcon>
+          )}
+        </AnimatePresence>
+        {!isOpen && <StatusDot />}
       </Launcher>
     </AssistantRoot>
   );
