@@ -810,7 +810,7 @@ const PortfolioAssistant = ({ isDarkTheme }) => {
         animate={isOpen ? { y: 0, rotate: 0 } : avatarMotion[avatarState]}
         transition={{
           duration: isOpen ? 0.2 : avatarState === "sleeping" ? 4 : 2.2,
-          repeat: Infinity,
+          repeat: isOpen ? 0 : Infinity,
           ease: "easeInOut",
         }}
         whileTap={{ scale: 0.92 }}
