@@ -16,6 +16,7 @@ import Footer from "./components/layout/Footer";
 import ProjectDetails from "./components/dialogs/ProjectDetails";
 import { useState } from "react";
 import { Toaster } from "react-hot-toast";
+import PortfolioAssistant from "./components/PortfolioAssistant";
 
 
 const Body = styled.div`
@@ -72,7 +73,7 @@ function App() {
         <Body>
           <StartCanvas />
           <AnimatePresence>
-            <main>
+            <main key="portfolio-content">
               <Hero />
               <Wrapper>
                 <Skills />
@@ -88,14 +89,16 @@ function App() {
                 <Contact />
               </Wrapper>
             </main>
-            <Footer />
+            <Footer key="footer" />
             {openModal.state && (
                 <ProjectDetails
+                  key="project-details"
                   openModal={openModal}
                   setOpenModal={setOpenModal}
                 />
               )}
           </AnimatePresence>
+          <PortfolioAssistant isDarkTheme={isDarkTheme} />
         </Body>
       </BrowserRouter>
     </ThemeProvider>

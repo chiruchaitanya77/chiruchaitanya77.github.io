@@ -1,5 +1,4 @@
 import React from "react";
-import { BotAvatar } from "bot-avatars";
 import styled from "styled-components";
 import { trackEvent } from "../../utils/analytics";
 import { Bio } from "../../data/constants";
@@ -73,32 +72,6 @@ const HeroRightContainer = styled.div`
 
   @media (max-width: 640px) {
     margin-bottom: 30px;
-  }
-`;
-
-
-const AvatarBadge = styled.div`
-  position: absolute;
-  left: -22px;
-  bottom: 22px;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 5px;
-  border-radius: 50%;
-  background: ${({ theme }) => theme.bg};
-  border: 1px solid ${({ theme }) => theme.primary}88;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
-
-  @media (max-width: 960px) {
-    left: calc(50% - 165px);
-    bottom: 8px;
-  }
-
-  @media (max-width: 640px) {
-    left: calc(50% - 125px);
-    bottom: 0;
   }
 `;
 
@@ -287,16 +260,6 @@ const Hero = () => {
                   <Img src={`${import.meta.env.BASE_URL}branding/portrait.jpeg`} alt="Chiru Chaitanya" />
                 </Tilt>
               </motion.div>
-              <AvatarBadge aria-label="Interactive portfolio bot avatar">
-                <BotAvatar
-                  type="clover"
-                  size={72}
-                  state="default"
-                  shading="fabric"
-                  theme={isDarkTheme ? "dark" : "light"}
-                  interactive
-                />
-              </AvatarBadge>
             </HeroRightContainer>
           </HeroInnerContainer>
         </motion.div>

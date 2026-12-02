@@ -75,8 +75,8 @@ const ToggleButton = styled.div`
     padding: 6px 8px;
     border-radius: 4px;
   }
-  ${({ active, theme }) =>
-    active &&
+  ${({ $active, theme }) =>
+    $active &&
     `
   background:  ${theme.primary + 20};
   `}
@@ -112,21 +112,21 @@ const Projects = ({ openModal, setOpenModal }) => {
 
           <ToggleButtonGroup>
             <ToggleButton
-                active={toggle === "all"}
+                $active={toggle === "all"}
                 onClick={() => setToggle("all")}
             >
               ALL
             </ToggleButton>
             <Divider />
             <ToggleButton
-                active={toggle === "web app"}
+                $active={toggle === "web app"}
                 onClick={() => setToggle("web app")}
             >
               WEB APP'S
             </ToggleButton>
             <Divider />
             <ToggleButton
-                active={toggle === "machine learning"}
+                $active={toggle === "machine learning"}
                 onClick={() => setToggle("machine learning")}
             >
               AI/ML/DL
