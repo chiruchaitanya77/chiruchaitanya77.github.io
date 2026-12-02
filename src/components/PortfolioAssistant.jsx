@@ -15,7 +15,7 @@ import {
   skills,
 } from "../data/constants";
 
-const assistantEndpoint = import.meta.env.VITE_GEMINI_API_URL || "/api/portfolio-assistant";
+const assistantEndpoint = "/api/portfolio-assistant";
 
 const sectionInfo = {
   About: {
