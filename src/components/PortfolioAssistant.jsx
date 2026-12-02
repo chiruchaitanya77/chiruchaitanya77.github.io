@@ -578,11 +578,13 @@ const PortfolioAssistant = ({ isDarkTheme }) => {
     {
       id: "welcome",
       role: "assistant",
+      source: "welcome",
       text: "Hi! I’m Chiru’s portfolio assistant. Ask me about his work, skills, projects or how to get in touch.",
     },
   ]);
   const lastSection = useRef("About");
   const messageListRef = useRef(null);
+  const hasInteracted = useRef(false);
 
   const keepMessagesAtBottom = useCallback(() => {
     window.requestAnimationFrame(() => {
@@ -617,12 +619,13 @@ const PortfolioAssistant = ({ isDarkTheme }) => {
         lastSection.current = nextSection;
         setCurrentSection(nextSection);
         setShowNudge(true);
-        if (isOpen) {
+        if (isOpen && !hasInteracted.current) {
           setMessages((previous) => [
-            ...previous,
+            ...previous.filter((message) => message.source !== "navigation"),
             {
               id: `section-${nextSection}-${Date.now()}`,
               role: "assistant",
+              source: "navigation",
               text: sectionInfo[nextSection].transition,
             },
           ]);
@@ -652,9 +655,10 @@ const PortfolioAssistant = ({ isDarkTheme }) => {
     const trimmedQuestion = question.trim();
     if (!trimmedQuestion || isTyping) return;
 
+    hasInteracted.current = true;
     setMessages((previous) => [
       ...previous,
-      { id: `user-${Date.now()}`, role: "user", text: trimmedQuestion },
+      { id: `user-${Date.now()}`, role: "user", source: "user", text: trimmedQuestion },
     ]);
     setDraft("");
     setShowNudge(false);
@@ -663,7 +667,7 @@ const PortfolioAssistant = ({ isDarkTheme }) => {
     const reply = await getReply(trimmedQuestion, currentSection);
     setMessages((previous) => [
       ...previous,
-      { id: `assistant-${Date.now()}`, role: "assistant", text: reply },
+      { id: `assistant-${Date.now()}`, role: "assistant", source: "assistant", text: reply },
     ]);
     setIsTyping(false);
   };
