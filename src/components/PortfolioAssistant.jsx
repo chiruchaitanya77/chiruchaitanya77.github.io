@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BotAvatar } from "bot-avatars";
 import {
   AutoAwesomeRounded,
@@ -227,6 +227,7 @@ const AssistantRoot = styled.div`
 
 const Panel = styled(motion.section)`
   width: min(380px, calc(100vw - 28px));
+  height: min(620px, calc(100vh - 110px));
   max-height: min(620px, calc(100vh - 110px));
   display: flex;
   flex-direction: column;
@@ -329,9 +330,9 @@ const ContextText = styled.p`
 `;
 
 const MessageList = styled.div`
-  min-height: 120px;
-  flex: 1;
-  padding: 14px 16px;
+  min-height: 0;
+  flex: 1 1 auto;
+  padding: 14px 16px 22px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -339,6 +340,7 @@ const MessageList = styled.div`
 `;
 
 const Message = styled(motion.div)`
+  flex: 0 0 auto;
   align-self: ${({ $role }) => ($role === "user" ? "flex-end" : "flex-start")};
   max-width: 88%;
   white-space: pre-line;
@@ -375,6 +377,7 @@ const Typing = styled(Message)`
 `;
 
 const QuickActions = styled.div`
+  flex: 0 0 auto;
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
@@ -399,10 +402,14 @@ const QuickAction = styled.button`
 `;
 
 const Composer = styled.form`
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 10px 12px 12px;
+  position: relative;
+  z-index: 1;
+  background: ${({ theme }) => `${theme.card}f2`};
   border-top: 1px solid ${({ theme }) => `${theme.text_secondary}22`};
 `;
 
@@ -517,7 +524,7 @@ const TypingCaret = styled.span`
   }
 `;
 
-const AssistantText = ({ text }) => {
+const AssistantText = ({ text, onProgress }) => {
   const [visibleLength, setVisibleLength] = useState(0);
 
   useEffect(() => {
@@ -535,6 +542,10 @@ const AssistantText = ({ text }) => {
 
     return () => window.clearInterval(intervalId);
   }, [text]);
+
+  useEffect(() => {
+    onProgress?.();
+  }, [onProgress, visibleLength]);
 
   const isComplete = visibleLength >= text.length;
 
@@ -561,6 +572,14 @@ const PortfolioAssistant = ({ isDarkTheme }) => {
   ]);
   const lastSection = useRef("About");
   const messageListRef = useRef(null);
+
+  const keepMessagesAtBottom = useCallback(() => {
+    window.requestAnimationFrame(() => {
+      if (messageListRef.current) {
+        messageListRef.current.scrollTop = messageListRef.current.scrollHeight;
+      }
+    });
+  }, []);
 
   const info = sectionInfo[currentSection];
   const avatarState = isTyping ? "working" : info.avatarState;
@@ -607,10 +626,8 @@ const PortfolioAssistant = ({ isDarkTheme }) => {
   }, [currentSection, isOpen, sectionIds]);
 
   useEffect(() => {
-    if (messageListRef.current) {
-      messageListRef.current.scrollTop = messageListRef.current.scrollHeight;
-    }
-  }, [messages, isTyping]);
+    keepMessagesAtBottom();
+  }, [keepMessagesAtBottom, messages, isTyping]);
 
   const navigateTo = (target) => {
     document.getElementById(target)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -722,7 +739,9 @@ const PortfolioAssistant = ({ isDarkTheme }) => {
                   exit={{ opacity: 0, y: -8, scale: 0.97 }}
                   transition={{ duration: 0.22, ease: "easeOut" }}
                 >
-                  {message.role === "assistant" ? <AssistantText text={message.text} /> : message.text}
+                  {message.role === "assistant" ? (
+                    <AssistantText text={message.text} onProgress={keepMessagesAtBottom} />
+                  ) : message.text}
                 </Message>
               ))}
             </AnimatePresence>
