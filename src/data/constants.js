@@ -98,6 +98,7 @@ export const skills = [
       { name: "CSS3", image: "skills/css-3-icon.svg" },
       { name: "Tailwind CSS", image: "skills/tailwind-icon.svg" },
       { name: "JavaScript", image: "skills/javascript.svg" },
+      { name: "jQuery & AJAX", image: "skills/jquery.svg" },
       { name: "Bootstrap", image: "skills/bootstrap.svg" },
       { name: "Material UI", image: "skills/material-ui.svg" },
     ],
@@ -107,14 +108,17 @@ export const skills = [
     skills: [
       { name: "Node Js", image: "skills/nodejs-icon.svg" },
       { name: "Express Js", image: "skills/express.svg" },
+      { name: "FastAPI", image: "skills/fastapi.svg" },
       { name: "Flask", image: "skills/flask.svg" },
       { name: "HyGraph", image: "skills/hygraph.png" },
       { name: "Python", image: "skills/python.svg" },
       { name: "Django", image: "skills/django-icon.svg" },
       { name: "MySQL", image: "skills/mysql-icon.svg" },
-      { name: "Postgresql", image: "skills/postgresql.svg" },
+      { name: "PostgreSQL", image: "skills/postgresql.svg" },
+      { name: "Redis", image: "skills/redis.svg" },
       { name: "MongoDB", image: "skills/mongodb-icon.svg" },
       { name: "Firebase", image: "skills/firebase-icon.svg" },
+      { name: "REST & SOAP APIs", image: "skills/waypoints.svg", monochrome: true },
     ],
   },
   {
@@ -139,7 +143,7 @@ export const skills = [
     ],
   },
   {
-    title: "Machine Learning",
+    title: "Machine Learning & Data",
     skills: [
       { name: "Python", image: "skills/python.svg" },
       { name: "TensorFlow", image: "skills/tensorflow.svg" },
@@ -148,6 +152,10 @@ export const skills = [
       { name: "PyTorch", image: "skills/pytorch-icon.svg" },
       { name: "Google Colab", image: "skills/google-colab-icon.svg" },
       { name: "Scikit Learn", image: "skills/scikitlearn.svg" },
+      { name: "LLMs & RAG", image: "skills/brain-circuit.svg", monochrome: true },
+      { name: "NLP / BERT / Word2Vec", image: "skills/languages.svg", monochrome: true },
+      { name: "Computer Vision (CNNs)", image: "skills/scan-eye.svg", monochrome: true },
+      { name: "Agentic Workflows & ETL", image: "skills/workflow.svg", monochrome: true },
     ],
   },
   {
@@ -155,11 +163,24 @@ export const skills = [
     skills: [
       { name: "Git", image: "skills/git-icon.svg" },
       { name: "GitHub", image: "skills/github-icon.svg" },
+      { name: "GitLab", image: "skills/gitlab.svg" },
+      { name: "C", image: "skills/c.svg" },
+      { name: "SAP MM", image: "skills/sap.svg", monochrome: true },
       { name: "Netlify", image: "skills/netlify-icon.svg" },
       { name: "Vercel", image: "skills/vercel-icon.svg" },
       { name: "VS Code", image: "skills/visual-studio-code.svg" },
       { name: "Postman", image: "skills/postman-icon.svg" },
       { name: "PowerBI", image: "skills/powerbi.png" },
+    ],
+  },
+  {
+    title: "Identity & Access",
+    skills: [
+      { name: "OAuth 2.0 & OpenID Connect", image: "skills/openid.svg", monochrome: true },
+      { name: "JSON Web Tokens", image: "skills/json-web-tokens.svg", monochrome: true },
+      { name: "SAML, SSO & SLO", image: "skills/shield-check.svg", monochrome: true },
+      { name: "RBAC & MFA", image: "skills/key-round.svg", monochrome: true },
+      { name: "Okta", image: "skills/okta.svg", monochrome: true },
     ],
   },
 ];

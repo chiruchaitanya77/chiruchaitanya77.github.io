@@ -116,6 +116,7 @@ const SkillImage = styled.img`
   height: 32px;
   flex: none;
   object-fit: contain;
+  ${({ $monochrome }) => $monochrome && "filter: brightness(0) invert(1);"}
 `;
 
 const Skills = () => {
@@ -128,8 +129,8 @@ const Skills = () => {
             marginBottom: "40px",
           }}
         >
-          Here are some of my skills on which I have been working on for the
-          past 3 years.
+          Technologies I use across client delivery, AI/data systems, and
+          enterprise integrations.
         </Desc>
 
         <SkillsContainer>
@@ -140,7 +141,11 @@ const Skills = () => {
                 <SkillList>
                   {skill.skills.map((item) => (
                     <SkillItem key={item.name}>
-                      <SkillImage src={`${import.meta.env.BASE_URL}${item.image}`} alt="" />
+                      <SkillImage
+                        src={`${import.meta.env.BASE_URL}${item.image}`}
+                        alt=""
+                        $monochrome={item.monochrome}
+                      />
                       {item.name}
                     </SkillItem>
                   ))}
